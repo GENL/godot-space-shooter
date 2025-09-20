@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://cyqqgordmh7pa"]
+
+[ext_resource type="Texture2D" uid="uid://iaaq2omgltxg" path="res://graphics/meteors/meteorBrown_big1.png" id="1_tcwo0"]
+
+[node name="Meteor" type="Node2D"]
+
+[node name="MeteorBrownBig1" type="Sprite2D" parent="."]
+position = Vector2(-1, 0)
+texture = ExtResource("1_tcwo0")
