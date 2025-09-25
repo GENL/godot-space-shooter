@@ -3,8 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://cqp5qf2lt703h" path="res://graphics/ships/playerShip1_red.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://okioub41sr24" path="res://scenes/player.gd" id="1_g2els"]
 
-[node name="Player" type="Node2D"]
+[node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_g2els")
 
 [node name="PlayerImage" type="Sprite2D" parent="."]
 texture = ExtResource("1_3vyb7")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-9, -38, 8, -38, 12, -11, 36, 2, 42, -1, 45, -6, 49, -6, 47, 23, 43, 25, 41, 19, 37, 23, 13, 27, 8, 37, -8, 37, -14, 27, -35, 23, -41, 20, -42, 25, -46, 24, -49, 1, -49, -4, -45, -7, -42, 0, -36, 1, -13, -12)
