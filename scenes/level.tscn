@@ -1,9 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://cbyp1xwa5d3e1"]
+[gd_scene load_steps=6 format=3 uid="uid://cbyp1xwa5d3e1"]
 
 [ext_resource type="PackedScene" uid="uid://wps0hpecyxnr" path="res://scenes/player.tscn" id="1_2q6dc"]
 [ext_resource type="Script" uid="uid://dyys16d60e4g2" path="res://scenes/level.gd" id="1_mx8sn"]
 [ext_resource type="Texture2D" uid="uid://bsjcsw00yebi3" path="res://graphics/others/bg.png" id="1_w7c3h"]
-[ext_resource type="PackedScene" uid="uid://cyqqgordmh7pa" path="res://scenes/meteor.tscn" id="3_w8frs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w8frs"]
 size = Vector2(77, 717)
@@ -22,36 +21,42 @@ texture = ExtResource("1_w7c3h")
 [node name="Player" parent="." instance=ExtResource("1_2q6dc")]
 position = Vector2(1138, 151)
 
-[node name="Meteor" parent="." instance=ExtResource("3_w8frs")]
-position = Vector2(160, 121)
-
 [node name="Borders" type="Node2D" parent="."]
 
 [node name="RightWall_StaticBody2D" type="StaticBody2D" parent="Borders"]
+collision_layer = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/RightWall_StaticBody2D"]
 position = Vector2(1318, 358.5)
 shape = SubResource("RectangleShape2D_w8frs")
 
 [node name="LeftWall_StaticBody2D" type="StaticBody2D" parent="Borders"]
+collision_layer = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/LeftWall_StaticBody2D"]
 position = Vector2(-40, 360)
 shape = SubResource("RectangleShape2D_w8frs")
 
 [node name="TopWall_StaticBody2D" type="StaticBody2D" parent="Borders"]
+collision_layer = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/TopWall_StaticBody2D"]
 position = Vector2(638, -14)
 shape = SubResource("RectangleShape2D_mx8sn")
 
 [node name="BottomWall_StaticBody2D2" type="StaticBody2D" parent="Borders"]
+collision_layer = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/BottomWall_StaticBody2D2"]
 position = Vector2(639, 735)
 shape = SubResource("RectangleShape2D_mx8sn")
 
-[node name="Timer" type="Timer" parent="."]
+[node name="MeteorTimer" type="Timer" parent="."]
 autostart = true
 
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[node name="Meteors" type="Node2D" parent="."]
+
+[node name="Lasers" type="Node2D" parent="."]
+
+[connection signal="laser" from="Player" to="." method="_on_player_laser"]
+[connection signal="timeout" from="MeteorTimer" to="." method="_on_meteor_timer_timeout"]

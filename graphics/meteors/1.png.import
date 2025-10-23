@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cfxcaqytr8v2t"
-path="res://.godot/imported/meteorGrey_small1.png-3ffef5541cb25ab92e787525233fdafa.ctex"
+uid="uid://iaaq2omgltxg"
+path="res://.godot/imported/1.png-4d78dda96c31a09d27db4c73b4d41fe4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://graphics/meteors/meteorGrey_small1.png"
-dest_files=["res://.godot/imported/meteorGrey_small1.png-3ffef5541cb25ab92e787525233fdafa.ctex"]
+source_file="res://graphics/meteors/1.png"
+dest_files=["res://.godot/imported/1.png-4d78dda96c31a09d27db4c73b4d41fe4.ctex"]
 
 [params]
 

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://okioub41sr24" path="res://scenes/player.gd" id="1_g2els"]
 
 [node name="Player" type="CharacterBody2D"]
+collision_mask = 6
 script = ExtResource("1_g2els")
 
 [node name="PlayerImage" type="Sprite2D" parent="."]
@@ -11,3 +12,13 @@ texture = ExtResource("1_3vyb7")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
 polygon = PackedVector2Array(-9, -38, 8, -38, 12, -11, 36, 2, 42, -1, 45, -6, 49, -6, 47, 23, 43, 25, 41, 19, 37, 23, 13, 27, 8, 37, -8, 37, -14, 27, -35, 23, -41, 20, -42, 25, -46, 24, -49, 1, -49, -4, -45, -7, -42, 0, -36, 1, -13, -12)
+
+[node name="LaserStartPosition" type="Marker2D" parent="."]
+position = Vector2(0, -57)
+gizmo_extents = 20.0
+
+[node name="LaserDebounceTimer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="timeout" from="LaserDebounceTimer" to="." method="_on_laser_debounce_timer_timeout"]
