@@ -1,11 +1,6 @@
 extends Area2D
 
 
-var speed: int
-var rotation_speed: int
-var direction_x: float
-
-
 func _ready() -> void:
 	var random_number_generator := RandomNumberGenerator.new()
 	var path: String = (
@@ -29,3 +24,8 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	print("Body entered ", body)
+
+
+var speed: int
+var rotation_speed: int
+var direction_x: float
