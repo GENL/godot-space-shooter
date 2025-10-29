@@ -22,7 +22,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.82309407, 0.939922, 0.90923333, 1)
 theme_override_fonts/font = ExtResource("1_x4jx1")
 theme_override_font_sizes/font_size = 48
-text = "1234"
+text = "0"
 horizontal_alignment = 1
 
 [node name="MarginContainer2" type="MarginContainer" parent="."]
@@ -64,3 +64,8 @@ stretch_mode = 2
 layout_mode = 2
 texture = ExtResource("2_yev5y")
 stretch_mode = 2
+
+[node name="ScoreTimer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]

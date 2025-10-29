@@ -22,13 +22,23 @@ func _process(delta: float) -> void:
 	rotation_degrees += rotation_speed * delta
 
 
-func _on_body_entered(body: Node2D) -> void:
-	print("Body entered ", body)
-	collision.emit()
+func _on_body_entered(_body: Node2D) -> void:
+	if can_collide:
+		collision.emit()
+
+
+func _on_area_entered(area: Area2D) -> void:
+	area.queue_free()
+	$ExplosionSound.play()
+	$Sprite2D.hide()
+	can_collide = false
+	await get_tree().create_timer($ExplosionSound.stream.get_length()).timeout
+	queue_free()
 
 
 var speed: int
 var rotation_speed: int
 var direction_x: float
+var can_collide := true
 
 signal collision

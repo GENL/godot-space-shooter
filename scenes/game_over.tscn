@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://bx13i38eaf4bv"]
+[gd_scene load_steps=5 format=3 uid="uid://bx13i38eaf4bv"]
 
+[ext_resource type="Script" uid="uid://u404xavtoiqi" path="res://scenes/game_over.gd" id="1_tbwuq"]
 [ext_resource type="FontFile" uid="uid://dcn2skvstshs6" path="res://graphics/fonts/subatomic.tsoonami.ttf" id="1_xeevv"]
 [ext_resource type="FontFile" uid="uid://bugxp6rydf5gw" path="res://graphics/fonts/kenvector_future.ttf" id="2_wqhvx"]
+[ext_resource type="AudioStream" uid="uid://d2g2s7sntb61b" path="res://audio/title_music.wav" id="4_racf3"]
 
 [node name="GameOver" type="Control"]
 layout_mode = 3
@@ -10,6 +12,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_tbwuq")
 
 [node name="BG" type="ColorRect" parent="."]
 layout_mode = 1
@@ -47,7 +50,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_fonts/font = ExtResource("1_xeevv")
 theme_override_font_sizes/font_size = 25
-text = "YOUR SCORE: 0"
+text = "YOUR SCORE: "
 horizontal_alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
@@ -70,3 +73,8 @@ size_flags_vertical = 8
 theme_override_fonts/font = ExtResource("2_wqhvx")
 theme_override_font_sizes/font_size = 20
 text = "PRESS SPACE TO START AGAIN"
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_racf3")
+volume_db = -14.39
+autoplay = true

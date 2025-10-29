@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://wps0hpecyxnr"]
+[gd_scene load_steps=5 format=3 uid="uid://wps0hpecyxnr"]
 
 [ext_resource type="Texture2D" uid="uid://cqp5qf2lt703h" path="res://graphics/ships/playerShip1_red.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://okioub41sr24" path="res://scenes/player.gd" id="1_g2els"]
+[ext_resource type="AudioStream" uid="uid://dxsiuqyy28qk6" path="res://audio/laser.wav" id="3_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://deff4ykpl442r" path="res://audio/damage.ogg" id="4_dqkch"]
 
 [node name="Player" type="CharacterBody2D"]
 collision_mask = 6
@@ -18,7 +20,15 @@ position = Vector2(0, -57)
 gizmo_extents = 20.0
 
 [node name="LaserDebounceTimer" type="Timer" parent="."]
-wait_time = 0.5
+wait_time = 0.2
 one_shot = true
+
+[node name="LaserSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_qhqgy")
+volume_db = -14.274
+
+[node name="DamageSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_dqkch")
+volume_db = -14.39
 
 [connection signal="timeout" from="LaserDebounceTimer" to="." method="_on_laser_debounce_timer_timeout"]

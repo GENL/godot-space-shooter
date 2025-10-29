@@ -14,6 +14,6 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	position.y -= speed * delta
+	
 
-
-@export var speed := 600
+@export var speed := 500

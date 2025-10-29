@@ -16,10 +16,15 @@ func _process(_delta: float) -> void:
 		can_shoot = false
 		laser.emit($LaserStartPosition.global_position)
 		$LaserDebounceTimer.start()
+		$LaserSound.play()
 
 
 func _on_laser_debounce_timer_timeout() -> void:
 	can_shoot = true
+	
+
+func play_damage_sound() -> void:
+	$DamageSound.play()
 
 
 signal laser(position_: Vector2)

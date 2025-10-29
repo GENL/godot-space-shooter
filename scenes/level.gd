@@ -3,6 +3,7 @@ extends Node2D
 
 func _ready() -> void:
 	animate_stars()
+	get_tree().call_group('ui', 'set_health', health)
 
 
 func _on_meteor_timer_timeout() -> void:
@@ -36,8 +37,8 @@ func _on_meteor_collision():
 	health -= 1
 	get_tree().call_group('ui', 'set_health', health)
 	if health <= 0:
-		print('dead')
-		# get_tree().change_scene_to("res://scenes/game_over.tscn")
+		get_tree().change_scene_to_file.call_deferred("res://scenes/game_over.tscn")
+	$Player.play_damage_sound()
 		
 
 var meteor_scene: PackedScene = load("res://scenes/meteor.tscn")
