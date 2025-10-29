@@ -23,6 +23,7 @@ func _on_laser_debounce_timer_timeout() -> void:
 
 
 signal laser(position_: Vector2)
+
 var can_shoot := true
 
 @export var speed := 500

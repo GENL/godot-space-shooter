@@ -10,6 +10,7 @@ func _on_meteor_timer_timeout() -> void:
 	var meteor := meteor_scene.instantiate()
 	# 3. attach the node ot the scene tree
 	$Meteors.add_child(meteor)
+	meteor.connect('collision', _on_meteor_collision)
 
 
 func _on_player_laser(position_: Vector2) -> void:
@@ -30,6 +31,15 @@ func animate_stars() -> void:
 		star.speed_scale = rgn.randf_range(0.6, 1.4)
 		star.play()
 		
+		
+func _on_meteor_collision():
+	health -= 1
+	get_tree().call_group('ui', 'set_health', health)
+	if health <= 0:
+		print('dead')
+		# get_tree().change_scene_to("res://scenes/game_over.tscn")
+		
 
 var meteor_scene: PackedScene = load("res://scenes/meteor.tscn")
 var laser_scene: PackedScene = load("res://scenes/laser.tscn")
+var health := 3

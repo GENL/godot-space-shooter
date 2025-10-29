@@ -1,4 +1,4 @@
-[gd_scene load_steps=55 format=3 uid="uid://cbyp1xwa5d3e1"]
+[gd_scene load_steps=57 format=3 uid="uid://cbyp1xwa5d3e1"]
 
 [ext_resource type="PackedScene" uid="uid://wps0hpecyxnr" path="res://scenes/player.tscn" id="1_2q6dc"]
 [ext_resource type="Script" uid="uid://dyys16d60e4g2" path="res://scenes/level.gd" id="1_mx8sn"]
@@ -51,6 +51,8 @@
 [ext_resource type="Texture2D" uid="uid://dp6r7dbxgcimf" path="res://graphics/stars/00045.png" id="48_sy37w"]
 [ext_resource type="Texture2D" uid="uid://cky17twh4aydt" path="res://graphics/stars/00046.png" id="49_f55ft"]
 [ext_resource type="Texture2D" uid="uid://oxb3k5obnclw" path="res://graphics/stars/00047.png" id="50_ovgnb"]
+[ext_resource type="FontFile" uid="uid://dcn2skvstshs6" path="res://graphics/fonts/subatomic.tsoonami.ttf" id="52_vmndo"]
+[ext_resource type="Texture2D" uid="uid://05odshnxtn4q" path="res://graphics/lives/playerLife1_red.png" id="53_bo6tc"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_kwu62"]
 animations = [{
@@ -217,8 +219,10 @@ script = ExtResource("1_mx8sn")
 position = Vector2(644, 362)
 scale = Vector2(5.185, 3.087)
 texture = ExtResource("1_w7c3h")
+metadata/_edit_lock_ = true
 
 [node name="Stars" type="Node2D" parent="."]
+metadata/_edit_lock_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Stars"]
 position = Vector2(-1, 0)
@@ -288,6 +292,7 @@ sprite_frames = SubResource("SpriteFrames_kwu62")
 position = Vector2(1138, 151)
 
 [node name="Borders" type="Node2D" parent="."]
+metadata/_edit_lock_ = true
 
 [node name="RightWall_StaticBody2D" type="StaticBody2D" parent="Borders"]
 collision_layer = 4
@@ -321,8 +326,70 @@ shape = SubResource("RectangleShape2D_mx8sn")
 autostart = true
 
 [node name="Meteors" type="Node2D" parent="."]
+metadata/_edit_lock_ = true
 
 [node name="Lasers" type="Node2D" parent="."]
+metadata/_edit_lock_ = true
+
+[node name="UI" type="CanvasLayer" parent="." groups=["ui"]]
+
+[node name="MarginContainer" type="MarginContainer" parent="UI"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -65.5
+offset_right = 65.5
+offset_bottom = 41.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 20
+
+[node name="Label" type="Label" parent="UI/MarginContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82309407, 0.939922, 0.90923333, 1)
+theme_override_fonts/font = ExtResource("52_vmndo")
+theme_override_font_sizes/font_size = 48
+text = "1234"
+horizontal_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="UI"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -46.0
+offset_right = 181.0
+grow_vertical = 0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/MarginContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TextureRect" type="TextureRect" parent="UI/MarginContainer2/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("53_bo6tc")
+stretch_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="UI/MarginContainer2/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("53_bo6tc")
+stretch_mode = 2
+
+[node name="TextureRect3" type="TextureRect" parent="UI/MarginContainer2/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("53_bo6tc")
+stretch_mode = 2
+
+[node name="TextureRect5" type="TextureRect" parent="UI/MarginContainer2/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("53_bo6tc")
+stretch_mode = 2
+
+[node name="TextureRect4" type="TextureRect" parent="UI/MarginContainer2/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("53_bo6tc")
+stretch_mode = 2
 
 [connection signal="laser" from="Player" to="." method="_on_player_laser"]
 [connection signal="timeout" from="MeteorTimer" to="." method="_on_meteor_timer_timeout"]

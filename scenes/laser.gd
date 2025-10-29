@@ -16,4 +16,4 @@ func _process(delta: float) -> void:
 	position.y -= speed * delta
 
 
-@export var speed := 500
+@export var speed := 600
