@@ -1,13 +1,33 @@
-[gd_scene load_steps=5 format=3 uid="uid://wps0hpecyxnr"]
+[gd_scene load_steps=8 format=3 uid="uid://wps0hpecyxnr"]
 
 [ext_resource type="Texture2D" uid="uid://cqp5qf2lt703h" path="res://graphics/ships/playerShip1_red.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://okioub41sr24" path="res://scenes/player.gd" id="1_g2els"]
 [ext_resource type="AudioStream" uid="uid://dxsiuqyy28qk6" path="res://audio/laser.wav" id="3_qhqgy"]
 [ext_resource type="AudioStream" uid="uid://deff4ykpl442r" path="res://audio/damage.ogg" id="4_dqkch"]
 
+[sub_resource type="Gradient" id="Gradient_dqkch"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_qlg0r"]
+gradient = SubResource("Gradient_dqkch")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dqkch"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 11.75
+gravity = Vector3(0, 40, 0)
+scale_min = 3.0
+scale_max = 15.0
+color = Color(0.9314077, 0.887035, 0.9676589, 1)
+color_ramp = SubResource("GradientTexture1D_qlg0r")
+
 [node name="Player" type="CharacterBody2D"]
 collision_mask = 6
 script = ExtResource("1_g2els")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+position = Vector2(0, 30)
+lifetime = 0.4
+process_material = SubResource("ParticleProcessMaterial_dqkch")
 
 [node name="PlayerImage" type="Sprite2D" parent="."]
 texture = ExtResource("1_3vyb7")
@@ -30,5 +50,8 @@ volume_db = -14.274
 [node name="DamageSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("4_dqkch")
 volume_db = -14.39
+
+[node name="Camera2D" type="Camera2D" parent="."]
+enabled = false
 
 [connection signal="timeout" from="LaserDebounceTimer" to="." method="_on_laser_debounce_timer_timeout"]
