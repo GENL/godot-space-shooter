@@ -23,15 +23,16 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(_body: Node2D) -> void:
-	if can_collide:
-		collision.emit()
+	collision.emit()
 
 
 func _on_area_entered(area: Area2D) -> void:
 	area.queue_free()
 	$ExplosionSound.play()
 	$Sprite2D.hide()
-	can_collide = false
+	# We delete he the Collinsion Shape so that the meteor (Sprite2D) can't collide with
+	# anything anymore while being invisible.
+	$CollisionShape2D.queue_free()
 	await get_tree().create_timer($ExplosionSound.stream.get_length()).timeout
 	queue_free()
 
@@ -39,6 +40,6 @@ func _on_area_entered(area: Area2D) -> void:
 var speed: int
 var rotation_speed: int
 var direction_x: float
-var can_collide := true
+
 
 signal collision
